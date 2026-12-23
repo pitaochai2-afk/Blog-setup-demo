@@ -1,0 +1,129 @@
+/* Custom tweaks to supplement Bootstrap */
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+
+    /* === Background image with right-side darkening gradient === */
+    /* two layers: gradient overlay (top) + your image (bottom) */
+    background-image:
+        linear-gradient(to right,
+            rgba(10, 10, 10, 0.55) 0%,
+            /* base darkening so text stays readable */
+            rgba(10, 10, 10, 0.55) 66%,
+            /* left 2/3 stays at this same darkness */
+            rgba(10, 10, 10, 0.85) 100%
+            /* right 1/3 gets noticeably darker */
+        ),
+        url('images/images-naruto-sasuke.bg.jpg');
+
+    background-size: cover;
+    background-position: center 55%;
+    /* shifts the visible crop down so faces/subjects are centered, not just hair */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* keeps it pinned while scrolling, feels like a true background */
+    background-color: #0d0d0d;
+    /* fallback color if the image fails to load */
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+/* === Gallery page override: no background image, solid dark background instead === */
+body.gallery-page {
+    background-image: none;
+    /* removes the naruto/sasuke image + gradient just on this page */
+    background-color: #0a0a0a;
+    /* near-black, as dark as possible while still reading as a color not pure void */
+    background-attachment: initial;
+}
+
+/* --- PINTEREST MASONRY GRID --- */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 16px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-card {
+    break-inside: avoid;
+    /* Prevents card splitting across columns */
+    -webkit-column-break-inside: avoid;
+    /* Safari support */
+    width: 100%;
+    margin-bottom: 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: auto;
+    /* natural aspect ratio — this is what creates the staggered masonry look */
+    display: block;
+}
+
+/* Disable the card scale on hover — it conflicts with the lightbox */
+.gallery-card:hover {
+    transform: none;
+}
+
+/* Make images show a pointer so users know they're clickable */
+.gallery-card img,
+.gallery-card .card-img-top {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+/* solid card backgrounds so text stays readable over the busy background image */
+.bg-opacity-10 {
+    --bs-bg-opacity: 0.85;
+    --bs-secondary-rgb: 20, 20, 20;
+    /* overrides Bootstrap's mid-gray with a dark charcoal */
+
+    /* depth: soft outer shadow + a faint top highlight so cards feel raised, not flat */
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        /* outer drop shadow, gives lift off the page */
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    /* thin light line along the top edge, like a bevel */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    /* faint edge so the card outline reads clearly */
+}
+
+/* brighten secondary/muted text so it's actually readable on dark cards */
+.text-secondary {
+    color: #dcdcdc !important;
+}
+
+/* --- RESPONSIVE COLUMN COUNTS --- */
+@media (min-width: 1200px) {
+    .masonry-grid {
+        column-count: 4;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
